@@ -1,0 +1,8 @@
+[
+  { "nombre": "Seguridad", "color": "#e5484d" },
+  { "nombre": "Redes", "color": "#3b82f6" },
+  { "nombre": "Algoritmia", "color": "#8b5cf6" },
+  { "nombre": "Ofimática", "color": "#f59e0b" },
+  { "nombre": "Programación", "color": "#10b981" },
+  { "nombre": "Ciudadanía digital", "color": "#06b6d4" }
+]

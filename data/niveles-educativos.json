@@ -1,0 +1,5 @@
+[
+  { "nombre": "Básica primaria", "gradoMin": 1, "gradoMax": 5, "areasLibres": true, "areasPermitidas": [] },
+  { "nombre": "Básica secundaria", "gradoMin": 6, "gradoMax": 9, "areasLibres": true, "areasPermitidas": [] },
+  { "nombre": "Media", "gradoMin": 10, "gradoMax": 11, "areasLibres": true, "areasPermitidas": [] }
+]
