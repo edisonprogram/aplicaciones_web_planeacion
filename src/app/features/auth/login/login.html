@@ -1,0 +1,74 @@
+<div class="auth">
+  <div class="auth-brand">
+    <div class="auth-brand-top">
+      <span class="auth-badge">Licenciatura en Informática · Udenar</span>
+      <div class="auth-brand-logo">
+        <img src="Logo-Azul.png" alt="SGC-TIC" class="auth-logo-img">
+        <div>
+          <div class="auth-logo-nombre">SGC-<span>TIC</span></div>
+          <div class="auth-logo-sub">Sistema de Gestión Curricular</div>
+        </div>
+      </div>
+      <p>Planea tus clases, organiza tus grupos y lleva el control de cada actividad en un solo lugar.</p>
+    </div>
+
+    <div class="auth-features">
+      <div class="auth-feature">
+        <div class="auth-feature-icon">📋</div>
+        Planeaciones por grupo, asignatura y periodo
+      </div>
+      <div class="auth-feature">
+        <div class="auth-feature-icon">📅</div>
+        Agenda visual de actividades
+      </div>
+      <div class="auth-feature">
+        <div class="auth-feature-icon">📊</div>
+        Panel con estadísticas y avance real
+      </div>
+      <div class="auth-feature">
+        <div class="auth-feature-icon">🏷️</div>
+        Etiquetas libres: seguridad, redes, algoritmia…
+      </div>
+    </div>
+  </div>
+
+  <div class="auth-form-wrap">
+    <form class="auth-form" (ngSubmit)="ingresar()">
+      <div class="auth-form-logo">
+        <img src="Logo-Blanco.png" alt="SGC-TIC" style="height:44px">
+        <div>
+          <div style="font-size:20px;font-weight:800;color:var(--azul-oscuro);letter-spacing:-.5px">SGC-<span style="color:var(--turquesa)">TIC</span></div>
+          <div style="font-size:10px;color:var(--texto-suave);font-weight:600;letter-spacing:.06em;text-transform:uppercase">Sistema de Gestión Curricular</div>
+        </div>
+      </div>
+
+      <h2 style="margin-top:20px">Bienvenido 👋</h2>
+      <p class="sub">Ingresa a tu cuenta para continuar</p>
+
+      @if (error) {
+        <div class="alerta alerta-error">{{ error }}</div>
+      }
+
+      <div class="campo">
+        <label for="correo">Correo electrónico</label>
+        <input id="correo" name="correo" type="email" [(ngModel)]="correo"
+               placeholder="tucorreo@ejemplo.com" required autocomplete="email">
+      </div>
+      <div class="campo">
+        <label for="clave">Contraseña</label>
+        <input id="clave" name="clave" type="password" [(ngModel)]="clave"
+               placeholder="••••••••" required autocomplete="current-password">
+      </div>
+
+      <button class="btn btn-block" type="submit">Ingresar</button>
+
+      <p class="auth-link">¿No tienes cuenta? <a routerLink="/register">Regístrate aquí</a></p>
+
+      <div class="demo-box">
+        <strong>Cuentas de prueba (prototipo)</strong>
+        Docente: docente&#64;profedigital.co / docente123<br>
+        Admin: admin&#64;profedigital.co / admin123
+      </div>
+    </form>
+  </div>
+</div>

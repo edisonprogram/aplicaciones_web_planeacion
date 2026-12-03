@@ -1,0 +1,59 @@
+<aside class="aside">
+  <div class="aside-logo">
+    <div class="aside-logo-wrap">
+      <img src="Logo-Azul.png" alt="SGC-TIC" class="aside-logo-img">
+      <div>
+        <span class="aside-logo-nombre">SGC-<span>TIC</span></span>
+        <small>Sistema de Gestión Curricular</small>
+      </div>
+    </div>
+  </div>
+
+  <div class="aside-user">
+    <div class="avatar">{{ iniciales }}</div>
+    <div>
+      <p>{{ sesion?.nombre }}</p>
+      <small>{{ sesion?.rol }}</small>
+    </div>
+  </div>
+
+  <nav class="aside-nav">
+    <div class="aside-seccion">Principal</div>
+    <a class="aside-link" routerLink="/dashboard"
+       routerLinkActive="activo" [routerLinkActiveOptions]="{ exact: true }">
+      <span class="aside-link-icon">🏠</span> Inicio
+    </a>
+
+    @if (esAdmin) {
+      <div class="aside-seccion">Administración</div>
+      <a class="aside-link" routerLink="/dashboard/usuarios" routerLinkActive="activo">
+        <span class="aside-link-icon">👥</span> Usuarios
+      </a>
+    } @else {
+      <a class="aside-link" routerLink="/dashboard/planeaciones" routerLinkActive="activo">
+        <span class="aside-link-icon">📋</span> Planeaciones
+      </a>
+      <a class="aside-link" routerLink="/dashboard/agenda" routerLinkActive="activo">
+        <span class="aside-link-icon">📅</span> Agenda
+      </a>
+
+      <div class="aside-seccion">Mi espacio</div>
+      <a class="aside-link" routerLink="/dashboard/grupos" routerLinkActive="activo">
+        <span class="aside-link-icon">🏫</span> Grupos
+      </a>
+      <a class="aside-link" routerLink="/dashboard/asignaturas" routerLinkActive="activo">
+        <span class="aside-link-icon">📚</span> Asignaturas
+      </a>
+      <a class="aside-link" routerLink="/dashboard/etiquetas" routerLinkActive="activo">
+        <span class="aside-link-icon">🏷️</span> Etiquetas
+      </a>
+      <a class="aside-link" routerLink="/dashboard/configuracion" routerLinkActive="activo">
+        <span class="aside-link-icon">⚙️</span> Configuración
+      </a>
+    }
+  </nav>
+
+  <button class="aside-salir" type="button" (click)="salir()">
+    <span>🚪</span> Cerrar sesión
+  </button>
+</aside>

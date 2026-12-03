@@ -1,0 +1,137 @@
+<div class="page-header">
+  <div>
+    <h2>{{ esEdicion ? 'Editar planeación' : 'Nueva planeación' }}</h2>
+    <p>Define el título, las fechas y las actividades de tu clase.</p>
+  </div>
+  <a class="btn btn-claro" routerLink="/dashboard/planeaciones">← Volver</a>
+</div>
+
+@if (datos) {
+  @let b = datos.borrador;
+
+  @if (datos.grupos.length === 0 || datos.asignaturas.length === 0) {
+    <div class="alerta alerta-aviso">
+      Antes de planear necesitas registrar al menos un <a routerLink="/dashboard/grupos"><strong>grupo</strong></a>
+      y una <a routerLink="/dashboard/asignaturas"><strong>asignatura</strong></a>.
+    </div>
+  }
+
+  @if (error) {
+    <div class="alerta alerta-error">{{ error }}</div>
+  }
+
+  <form (ngSubmit)="guardar()">
+    <div class="tarjeta">
+      <h3>Datos generales</h3>
+
+      <div class="campo">
+        <label for="titulo">Título de la planeación</label>
+        <input id="titulo" name="titulo" [(ngModel)]="b.titulo" placeholder="Ej. Seguridad en internet, Pensamiento computacional..." required>
+      </div>
+
+      <div class="fila fila-3">
+        <div class="campo">
+          <label for="grupo">Grupo</label>
+          <select id="grupo" name="grupo" [(ngModel)]="b.grupoId">
+            <option [ngValue]="0" disabled>Selecciona...</option>
+            @for (g of datos.grupos; track g.id) {
+              <option [ngValue]="g.id">{{ g.nombre() }}</option>
+            }
+          </select>
+        </div>
+        <div class="campo">
+          <label for="asignatura">Asignatura</label>
+          <select id="asignatura" name="asignatura" [(ngModel)]="b.asignaturaId">
+            <option [ngValue]="0" disabled>Selecciona...</option>
+            @for (a of datos.asignaturas; track a.id) {
+              <option [ngValue]="a.id">{{ a.nombre }}</option>
+            }
+          </select>
+        </div>
+        <div class="campo">
+          <label for="periodo">Periodo</label>
+          <select id="periodo" name="periodo" [(ngModel)]="b.periodo">
+            @for (p of datos.periodos; track p) {
+              <option [ngValue]="p">Periodo {{ p }}</option>
+            }
+          </select>
+        </div>
+      </div>
+
+      <div class="fila fila-2">
+        <div class="campo">
+          <label for="inicio">Fecha de inicio</label>
+          <input id="inicio" name="inicio" type="date" [(ngModel)]="b.fechaInicio" required>
+        </div>
+        <div class="campo">
+          <label for="fin">Fecha de finalización</label>
+          <input id="fin" name="fin" type="date" [(ngModel)]="b.fechaFin" required>
+        </div>
+      </div>
+
+      <div class="campo">
+        <label for="descripcion">Descripción</label>
+        <textarea id="descripcion" name="descripcion" [(ngModel)]="b.descripcion" placeholder="Objetivo y enfoque de la planeación"></textarea>
+      </div>
+
+      <div class="campo">
+        <label>Etiquetas</label>
+        @for (e of datos.etiquetas; track e.id) {
+          <label class="chip-check" [class.marcada]="b.etiquetaIds.includes(e.id)">
+            <input type="checkbox" [checked]="b.etiquetaIds.includes(e.id)" (change)="alternarEtiqueta(e.id)">
+            <span class="chip" [style.background]="e.color" style="margin:0">{{ e.nombre }}</span>
+          </label>
+        } @empty {
+          <small>Aún no tienes etiquetas. Puedes crearlas en <a routerLink="/dashboard/etiquetas"><strong>Etiquetas</strong></a>.</small>
+        }
+      </div>
+    </div>
+
+    <div class="tarjeta">
+      <div class="page-header" style="margin-bottom: 12px">
+        <h3>Actividades ({{ b.actividades.length }})</h3>
+        <button class="btn btn-claro btn-chico" type="button" (click)="agregarActividad()">+ Agregar actividad</button>
+      </div>
+
+      @for (a of b.actividades; track $index; let i = $index) {
+        <div class="actividad-fila">
+          <div class="fila fila-4">
+            <div class="campo">
+              <label>Actividad</label>
+              <input [(ngModel)]="a.nombre" [ngModelOptions]="{ standalone: true }" placeholder="Nombre de la actividad">
+            </div>
+            <div class="campo">
+              <label>Fecha</label>
+              <input type="date" [(ngModel)]="a.fecha" [ngModelOptions]="{ standalone: true }">
+            </div>
+            <div class="campo">
+              <label>Tipo</label>
+              <select [(ngModel)]="a.tipo" [ngModelOptions]="{ standalone: true }">
+                @for (t of datos.tipos; track t) {
+                  <option [value]="t">{{ t }}</option>
+                }
+              </select>
+            </div>
+            <div class="campo">
+              <label>Estado</label>
+              <select [(ngModel)]="a.estado" [ngModelOptions]="{ standalone: true }">
+                @for (e of datos.estados; track e.codigo) {
+                  <option [value]="e.codigo">{{ e.nombre }}</option>
+                }
+              </select>
+            </div>
+          </div>
+          <div class="campo">
+            <label>Descripción</label>
+            <textarea [(ngModel)]="a.descripcion" [ngModelOptions]="{ standalone: true }" placeholder="¿Qué se hará en esta actividad?"></textarea>
+          </div>
+          <button class="btn btn-peligro btn-chico" type="button" (click)="quitarActividad(i)">Quitar actividad</button>
+        </div>
+      } @empty {
+        <p class="vacio">Esta planeación aún no tiene actividades.</p>
+      }
+    </div>
+
+    <button class="btn" type="submit">{{ esEdicion ? 'Guardar cambios' : 'Crear planeación' }}</button>
+  </form>
+}

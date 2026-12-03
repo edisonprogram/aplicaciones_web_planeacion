@@ -1,0 +1,44 @@
+<div class="page-header">
+  <div>
+    <h2>Grupos</h2>
+    <p>Registra los grados y secciones donde dictas clase (1.º a 11.º).</p>
+  </div>
+</div>
+
+<div class="tarjeta">
+  <h3>Nuevo grupo</h3>
+  @if (mensajeError) { <div class="alerta alerta-error">{{ mensajeError }}</div> }
+  <form class="fila fila-3" (ngSubmit)="agregar()" style="align-items: end">
+    <div class="campo">
+      <label for="grado">Grado</label>
+      <select id="grado" name="grado" [(ngModel)]="grado">
+        @for (g of grados; track g) {
+          <option [ngValue]="g">{{ g }}.º</option>
+        }
+      </select>
+    </div>
+    <div class="campo">
+      <label for="seccion">Sección</label>
+      <input id="seccion" name="seccion" [(ngModel)]="seccion" placeholder="A, B, 01..." required>
+    </div>
+    <div class="campo"><button class="btn" type="submit">Agregar grupo</button></div>
+  </form>
+  <small>Puedes dictar cualquier asignatura en todos los grados (1.º a 11.º).</small>
+</div>
+
+<div class="tarjeta tabla-wrap">
+  <table>
+    <thead><tr><th>Grupo</th><th>Nivel educativo</th><th>Acciones</th></tr></thead>
+    <tbody>
+      @for (g of grupos; track g.id) {
+        <tr>
+          <td><strong>{{ g.nombre() }}</strong></td>
+          <td>{{ nivelDe(g) }}</td>
+          <td><button class="btn btn-peligro btn-chico" type="button" (click)="eliminar(g)">Eliminar</button></td>
+        </tr>
+      } @empty {
+        <tr><td class="vacio" colspan="3">Aún no has registrado grupos.</td></tr>
+      }
+    </tbody>
+  </table>
+</div>

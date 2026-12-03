@@ -1,0 +1,65 @@
+<div class="page-header">
+  <div>
+    <h2>Planeaciones</h2>
+    <p>Organiza tus clases por grupo, asignatura y periodo.</p>
+  </div>
+  <a class="btn" routerLink="/dashboard/planeaciones/new">+ Nueva planeación</a>
+</div>
+
+<div class="filtros">
+  <input type="search" [(ngModel)]="busqueda" placeholder="Buscar por título, asignatura o etiqueta">
+  <select [(ngModel)]="periodoFiltro">
+    <option [ngValue]="0">Todos los periodos</option>
+    @for (p of periodos; track p) {
+      <option [ngValue]="p">Periodo {{ p }}</option>
+    }
+  </select>
+</div>
+
+<div class="tarjeta tabla-wrap">
+  <table>
+    <thead>
+      <tr>
+        <th>Periodo</th>
+        <th>Planeación</th>
+        <th>Grupo</th>
+        <th>Fechas</th>
+        <th>Etiquetas</th>
+        <th>Avance</th>
+        <th>Acciones</th>
+      </tr>
+    </thead>
+    <tbody>
+      @for (v of filtradas; track v.planeacion.id) {
+        <tr>
+          <td>{{ v.planeacion.periodo }}</td>
+          <td>
+            <strong>{{ v.planeacion.titulo }}</strong>
+            @if (v.vencida) { <span class="badge badge-rojo">Vencida</span> }
+            <br><small>{{ v.asignatura }}</small>
+          </td>
+          <td>{{ v.grupo }}</td>
+          <td>{{ v.planeacion.fechaInicio }}<br><small>al {{ v.planeacion.fechaFin }}</small></td>
+          <td>
+            @for (e of v.etiquetas; track e.id) {
+              <span class="chip" [style.background]="e.color">{{ e.nombre }}</span>
+            }
+          </td>
+          <td>
+            <div class="barra"><div [style.width.%]="v.avance"></div></div>
+            <div class="barra-texto">{{ v.avance }}% · {{ v.planeacion.actividades.length }} actividad(es)</div>
+          </td>
+          <td>
+            <div class="acciones">
+              <a class="btn btn-claro btn-chico" [routerLink]="['/dashboard/planeaciones/edit', v.planeacion.id]">Editar</a>
+              <button class="btn btn-claro btn-chico" type="button" (click)="duplicar(v)">Duplicar</button>
+              <button class="btn btn-peligro btn-chico" type="button" (click)="eliminar(v)">Eliminar</button>
+            </div>
+          </td>
+        </tr>
+      } @empty {
+        <tr><td class="vacio" colspan="7">No hay planeaciones para mostrar. Crea la primera con el botón "Nueva planeación".</td></tr>
+      }
+    </tbody>
+  </table>
+</div>

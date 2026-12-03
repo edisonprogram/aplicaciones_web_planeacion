@@ -1,0 +1,5 @@
+[
+  { "codigo": "pendiente", "nombre": "Pendiente" },
+  { "codigo": "en_desarrollo", "nombre": "En desarrollo" },
+  { "codigo": "completada", "nombre": "Completada" }
+]

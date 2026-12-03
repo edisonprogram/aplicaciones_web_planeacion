@@ -1,0 +1,31 @@
+<div class="page-header">
+  <div>
+    <h2>Configuración</h2>
+    <p>Tu institución y cuántos periodos académicos usa en el año.</p>
+  </div>
+</div>
+
+<div class="tarjeta" style="max-width: 560px">
+  @if (mensajeError) { <div class="alerta alerta-error">{{ mensajeError }}</div> }
+  <form (ngSubmit)="guardar()">
+    <div class="campo">
+      <label for="institucion">Institución educativa</label>
+      <input id="institucion" name="institucion" [(ngModel)]="institucion" placeholder="Nombre del colegio" required>
+    </div>
+    <div class="fila fila-2">
+      <div class="campo">
+        <label for="anio">Año lectivo</label>
+        <input id="anio" name="anio" type="number" [(ngModel)]="anio" required>
+      </div>
+      <div class="campo">
+        <label for="periodos">Número de periodos</label>
+        <select id="periodos" name="periodos" [(ngModel)]="numeroPeriodos">
+          <option [ngValue]="2">2 periodos</option>
+          <option [ngValue]="3">3 periodos</option>
+          <option [ngValue]="4">4 periodos</option>
+        </select>
+      </div>
+    </div>
+    <button class="btn" type="submit">Guardar configuración</button>
+  </form>
+</div>

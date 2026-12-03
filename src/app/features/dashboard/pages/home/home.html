@@ -1,0 +1,76 @@
+@if (esAdmin) {
+  <div class="page-header">
+    <div>
+      <h2>Panel de administración</h2>
+      <p>Información general del sistema.</p>
+    </div>
+    <a class="btn" routerLink="/dashboard/usuarios">Gestionar usuarios</a>
+  </div>
+
+  @if (admin) {
+    <div class="stats">
+      <div class="stat"><small>Usuarios</small><strong>{{ admin.totalUsuarios }}</strong></div>
+      <div class="stat"><small>Docentes</small><strong>{{ admin.docentes }}</strong></div>
+      <div class="stat"><small>Administradores</small><strong>{{ admin.administradores }}</strong></div>
+      <div class="stat"><small>Cuentas inactivas</small><strong>{{ admin.inactivos }}</strong></div>
+      <div class="stat"><small>Planeaciones creadas</small><strong>{{ admin.totalPlaneaciones }}</strong></div>
+    </div>
+  }
+} @else if (docente) {
+  <div class="page-header">
+    <div>
+      <h2>Mi panel</h2>
+      <p>Resumen de tus planeaciones y actividades.</p>
+    </div>
+    <a class="btn" routerLink="/dashboard/planeaciones/new">+ Nueva planeación</a>
+  </div>
+
+  @if (!docente.configurado) {
+    <div class="alerta alerta-info">
+      Aún no has configurado tu institución y el número de periodos (por defecto 4).
+      <a routerLink="/dashboard/configuracion"><strong>Configurar ahora</strong></a>
+    </div>
+  }
+
+  @if (docente.vencidas.length > 0) {
+    <div class="alerta alerta-aviso">
+      <strong>Tienes {{ docente.vencidas.length }} actividad(es) vencida(s) sin completar:</strong>
+      @for (v of docente.vencidas.slice(0, 3); track $index) {
+        <div>• {{ v.actividad }} ({{ v.planeacion }}) — {{ v.fecha }}</div>
+      }
+    </div>
+  }
+
+  <div class="stats">
+    <div class="stat"><small>Planeaciones</small><strong>{{ docente.totalPlaneaciones }}</strong></div>
+    <div class="stat"><small>Actividades</small><strong>{{ docente.totalActividades }}</strong></div>
+    <div class="stat"><small>Avance general</small><strong>{{ docente.avanceGeneral }}%</strong></div>
+    <div class="stat"><small>Grupos</small><strong>{{ docente.totalGrupos }}</strong></div>
+    <div class="stat"><small>Asignaturas</small><strong>{{ docente.totalAsignaturas }}</strong></div>
+  </div>
+
+  <div class="graficos">
+    <div class="tarjeta">
+      <h3>Estado de las actividades</h3>
+      <div class="grafico-caja"><canvas #graficoEstados></canvas></div>
+    </div>
+    <div class="tarjeta">
+      <h3>Planeaciones por periodo</h3>
+      <div class="grafico-caja"><canvas #graficoPeriodos></canvas></div>
+    </div>
+  </div>
+
+  <div class="tarjeta">
+    <h3>Próximas actividades</h3>
+    <ul class="lista-simple">
+      @for (a of docente.proximas; track $index) {
+        <li>
+          <div>{{ a.actividad }}<small>{{ a.planeacion }}</small></div>
+          <span class="badge badge-gris">{{ a.fecha }}</span>
+        </li>
+      } @empty {
+        <li>No tienes actividades pendientes. Crea una planeación para empezar.</li>
+      }
+    </ul>
+  </div>
+}

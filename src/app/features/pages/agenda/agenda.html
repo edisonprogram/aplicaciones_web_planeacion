@@ -1,0 +1,65 @@
+<div class="page-header">
+  <div>
+    <h2>Agenda</h2>
+    <p>Haz clic en un evento para ver el detalle de la actividad.</p>
+  </div>
+</div>
+
+<!-- Leyenda de colores -->
+<div class="agenda-leyenda">
+  <div class="leyenda-item">
+    <span class="leyenda-dot" style="background:#d97706"></span>
+    Pendiente ({{ contarPorEstado('pendiente') }})
+  </div>
+  <div class="leyenda-item">
+    <span class="leyenda-dot" style="background:#2563eb"></span>
+    En desarrollo ({{ contarPorEstado('en_desarrollo') }})
+  </div>
+  <div class="leyenda-item">
+    <span class="leyenda-dot" style="background:#059669"></span>
+    Completada ({{ contarPorEstado('completada') }})
+  </div>
+  <div class="leyenda-item">
+    <span class="leyenda-dot" style="background:#dc2626"></span>
+    Vencida
+  </div>
+  @if (eventos.length === 0) {
+    <span style="color:var(--texto-muy-suave);font-size:12px;margin-left:8px">
+      · Aún no hay actividades con fecha. Crea una planeación con actividades para verlas aquí.
+    </span>
+  }
+</div>
+
+<div class="agenda-layout">
+  <!-- Calendario principal -->
+  <div class="tarjeta agenda-cal">
+    <div #calendario></div>
+  </div>
+
+  <!-- Panel lateral: actividades del día seleccionado -->
+  <div class="agenda-lateral">
+    @if (eventoSeleccionadoFecha) {
+      <div class="tarjeta" style="margin-bottom:0">
+        <h3>{{ eventoSeleccionadoFecha }}</h3>
+        @if (eventosDia.length === 0) {
+          <p style="color:var(--texto-muy-suave);font-size:13px;margin-top:8px">Sin actividades este día.</p>
+        }
+        @for (e of eventosDia; track e.id) {
+          <div class="evento-lateral" (click)="abrirModal({ event: { title: e.title, backgroundColor: e.color, startStr: e.start, extendedProps: { estado: e.estado, tipo: e.tipo, planeacion: e.planeacion, grupo: e.grupo, asignatura: e.asignatura, fecha: e.start } } })">
+            <span class="leyenda-dot" [style.background]="e.color"></span>
+            <div>
+              <strong>{{ e.title }}</strong>
+              <small>{{ e.tipo }} · {{ e.estado === 'en_desarrollo' ? 'En desarrollo' : e.estado === 'completada' ? 'Completada' : 'Pendiente' }}</small>
+            </div>
+            <span class="evento-lateral-flecha">→</span>
+          </div>
+        }
+      </div>
+    } @else {
+      <div class="tarjeta agenda-lateral-empty">
+        <span style="font-size:28px">📅</span>
+        <p>Haz clic en un día del calendario para ver las actividades de esa fecha.</p>
+      </div>
+    }
+  </div>
+</div>

@@ -1,0 +1,47 @@
+<div class="page-header">
+  <div>
+    <h2>Etiquetas</h2>
+    <p>Crea libremente las etiquetas para clasificar tus planeaciones (seguridad, redes, algoritmia...).</p>
+  </div>
+</div>
+
+<div class="tarjeta">
+  <h3>Nueva etiqueta</h3>
+  @if (mensajeError) { <div class="alerta alerta-error">{{ mensajeError }}</div> }
+  <form class="fila" style="grid-template-columns: 1fr auto auto; align-items: end" (ngSubmit)="agregar()">
+    <div class="campo">
+      <label for="nombre">Nombre</label>
+      <input id="nombre" name="nombre" [(ngModel)]="nombre" placeholder="Ej. Redes, Seguridad, Scratch..." required>
+    </div>
+    <div class="campo">
+      <label for="color">Color</label>
+      <input id="color" name="color" type="color" [(ngModel)]="color">
+    </div>
+    <div class="campo"><button class="btn" type="submit">Agregar</button></div>
+  </form>
+
+  @if (sugeridas.length > 0) {
+    <small>Sugerencias (clic para agregar):</small>
+    <div class="chips-sugeridos">
+      @for (s of sugeridas; track s.nombre) {
+        <button class="chip-sugerido" type="button" (click)="agregar(s.nombre, s.color)">+ {{ s.nombre }}</button>
+      }
+    </div>
+  }
+</div>
+
+<div class="tarjeta tabla-wrap">
+  <table>
+    <thead><tr><th>Etiqueta</th><th>Acciones</th></tr></thead>
+    <tbody>
+      @for (e of etiquetas; track e.id) {
+        <tr>
+          <td><span class="chip" [style.background]="e.color">{{ e.nombre }}</span></td>
+          <td><button class="btn btn-peligro btn-chico" type="button" (click)="eliminar(e)">Eliminar</button></td>
+        </tr>
+      } @empty {
+        <tr><td class="vacio" colspan="2">Aún no has creado etiquetas.</td></tr>
+      }
+    </tbody>
+  </table>
+</div>

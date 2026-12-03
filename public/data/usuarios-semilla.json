@@ -1,0 +1,4 @@
+[
+  { "id": 0, "nombre": "Administrador", "correo": "admin@profedigital.co", "password": "admin123", "rol": "admin", "activo": true },
+  { "id": 0, "nombre": "Docente de prueba", "correo": "docente@profedigital.co", "password": "docente123", "rol": "docente", "activo": true }
+]

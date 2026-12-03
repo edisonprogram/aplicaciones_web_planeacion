@@ -1,0 +1,61 @@
+<div class="auth">
+  <div class="auth-brand">
+    <div class="auth-brand-top">
+      <span class="auth-badge">Licenciatura en Informática · Udenar</span>
+      <div class="auth-brand-logo">
+        <img src="Logo-Azul.png" alt="SGC-TIC" class="auth-logo-img">
+        <div>
+          <div class="auth-logo-nombre">SGC-<span>TIC</span></div>
+          <div class="auth-logo-sub">Sistema de Gestión Curricular</div>
+        </div>
+      </div>
+      <p>Crea tu cuenta de docente y organiza tus planeaciones por grupo, asignatura y periodo.</p>
+    </div>
+    <div class="auth-features">
+      <div class="auth-feature"><div class="auth-feature-icon">✅</div>Planeaciones con actividades y fechas</div>
+      <div class="auth-feature"><div class="auth-feature-icon">🏷️</div>Etiquetas y asignaturas libres</div>
+      <div class="auth-feature"><div class="auth-feature-icon">📊</div>Avance y estadísticas en tiempo real</div>
+    </div>
+  </div>
+
+  <div class="auth-form-wrap">
+    <form class="auth-form" (ngSubmit)="registrar()">
+      <div class="auth-form-logo">
+        <img src="Logo-Blanco.png" alt="SGC-TIC" style="height:44px">
+        <div>
+          <div style="font-size:20px;font-weight:800;color:var(--azul-oscuro);letter-spacing:-.5px">SGC-<span style="color:var(--turquesa)">TIC</span></div>
+          <div style="font-size:10px;color:var(--texto-suave);font-weight:600;letter-spacing:.06em;text-transform:uppercase">Sistema de Gestión Curricular</div>
+        </div>
+      </div>
+
+      <h2 style="margin-top:20px">Crear cuenta</h2>
+      <p class="sub">Completa los datos para registrarte como docente</p>
+
+      @if (error) {
+        <div class="alerta alerta-error">{{ error }}</div>
+      }
+
+      <div class="campo">
+        <label for="nombre">Nombre completo</label>
+        <input id="nombre" name="nombre" [(ngModel)]="nombre" placeholder="María González" required>
+      </div>
+      <div class="campo">
+        <label for="correo">Correo electrónico</label>
+        <input id="correo" name="correo" type="email" [(ngModel)]="correo" required>
+      </div>
+      <div class="fila fila-2">
+        <div class="campo">
+          <label for="password">Contraseña</label>
+          <input id="password" name="password" type="password" [(ngModel)]="password" placeholder="Mínimo 6 caracteres" required>
+        </div>
+        <div class="campo">
+          <label for="confirmar">Confirmar</label>
+          <input id="confirmar" name="confirmar" type="password" [(ngModel)]="confirmar" required>
+        </div>
+      </div>
+
+      <button class="btn btn-block" type="submit">Crear cuenta</button>
+      <p class="auth-link">¿Ya tienes cuenta? <a routerLink="/login">Inicia sesión</a></p>
+    </form>
+  </div>
+</div>
